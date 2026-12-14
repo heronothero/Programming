@@ -2,52 +2,61 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Xml;
 
 namespace Contacts.Model.Services
 {
+    /// <summary>
+    /// Сохраняет и загружает коллекцию контактов в формате JSON.
+    /// </summary>
     public class ContactSerializer
     {
+        /// <summary>
+        /// Путь к файлу с контактами.
+        /// </summary>
         public string FilePath { get; set; }
 
-        /// <summary>
-        /// Создание файла для работы с данными контактов
-        /// </summary>
         public ContactSerializer()
         {
             FilePath = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
                 "Contacts",
-                "contacts.json"
-            );
+                "contacts.json");
         }
 
         /// <summary>
-        /// Сохранение данных контакта
+        /// Сохраняет контакты в JSON-файл.
         /// </summary>
-        public void Save(List<Contact> contacts)
+        public void Save(IReadOnlyCollection<Contact> contacts)
         {
-            var dir = Path.GetDirectoryName(FilePath);
-            if (!Directory.Exists(dir))
-                Directory.CreateDirectory(dir);
+            if (contacts == null)
+                throw new ArgumentNullException(nameof(contacts));
 
-            var json = JsonConvert.SerializeObject(contacts, Newtonsoft.Json.Formatting.Indented);
+            string? directory = Path.GetDirectoryName(FilePath);
+            if (!string.IsNullOrEmpty(directory))
+                Directory.CreateDirectory(directory);
+
+            string json = JsonConvert.SerializeObject(
+                contacts,
+                Formatting.Indented);
+
             File.WriteAllText(FilePath, json);
         }
 
         /// <summary>
-        /// Возвращает список контактов
+        /// Загружает контакты из JSON-файла.
+        /// Если файл отсутствует или пуст, возвращает пустой список.
         /// </summary>
         public List<Contact> Load()
         {
             if (!File.Exists(FilePath))
                 return new List<Contact>();
 
-            var json = File.ReadAllText(FilePath);
-            return JsonConvert.DeserializeObject<List<Contact>>(json);
+            string json = File.ReadAllText(FilePath);
+            if (string.IsNullOrWhiteSpace(json))
+                return new List<Contact>();
+
+            return JsonConvert.DeserializeObject<List<Contact>>(json)
+                   ?? new List<Contact>();
         }
     }
 }
