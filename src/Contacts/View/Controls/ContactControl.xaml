@@ -1,0 +1,71 @@
+﻿<UserControl x:Class="View.Controls.ContactControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             MinWidth="280"
+             HorizontalAlignment="Stretch">
+    <UserControl.Resources>
+        <Style TargetType="{x:Type TextBox}">
+            <Setter Property="Margin" Value="3" />
+            <Setter Property="MinHeight" Value="25" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Validation.ErrorTemplate">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Border BorderBrush="Red" BorderThickness="1">
+                            <AdornedElementPlaceholder />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="Validation.HasError" Value="True">
+                    <Setter Property="ToolTip"
+                            Value="{Binding (Validation.Errors)[0].ErrorContent, RelativeSource={RelativeSource Self}}" />
+                    <Setter Property="Background" Value="#FFFFE8E8" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="105" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Image Grid.Column="0"
+               Grid.Row="0"
+               Grid.RowSpan="3"
+               Width="100"
+               Height="100"
+               Margin="3"
+               VerticalAlignment="Top"
+               Source="/Controls/free-icon-human-4466332.png"
+               Stretch="UniformToFill" />
+
+        <StackPanel Grid.Column="1" Grid.Row="0" Margin="8,3,3,3">
+            <TextBlock Text="Name:" Margin="3,0" />
+            <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True}"
+                     IsReadOnly="{Binding DataContext.IsContactReadOnly, RelativeSource={RelativeSource AncestorType=Window}}" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Grid.Row="1" Margin="8,3,3,3">
+            <TextBlock Text="Phone number:" Margin="3,0" />
+            <TextBox PreviewTextInput="Phone_PreviewTextInput"
+                     DataObject.Pasting="Phone_Pasting"
+                     Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True}"
+                     IsReadOnly="{Binding DataContext.IsContactReadOnly, RelativeSource={RelativeSource AncestorType=Window}}" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Grid.Row="2" Margin="8,3,3,3">
+            <TextBlock Text="Email:" Margin="3,0" />
+            <TextBox Text="{Binding Email, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True}"
+                     IsReadOnly="{Binding DataContext.IsContactReadOnly, RelativeSource={RelativeSource AncestorType=Window}}" />
+        </StackPanel>
+    </Grid>
+</UserControl>
