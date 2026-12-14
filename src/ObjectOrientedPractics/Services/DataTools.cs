@@ -23,6 +23,11 @@ namespace ObjectOrientedPractics.Services
         {
             List<Item> result = new List<Item>();
 
+            if (items == null || filter == null)
+            {
+                return result;
+            }
+
             foreach (var item in items)
             {
                 if (filter(item))
@@ -32,6 +37,47 @@ namespace ObjectOrientedPractics.Services
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Проверяет, что стоимость товара превышает 5000.
+        /// Критерий используется для демонстрации фильтрации через делегат.
+        /// </summary>
+        /// <param name="item">Товар для проверки</param>
+        /// <returns>True, если стоимость товара больше 5000</returns>
+        public static bool IsCostAbove5000(Item item)
+        {
+            return item != null && item.Cost > 5000m;
+        }
+
+        /// <summary>
+        /// Проверяет, относится ли товар к первой категории перечисления.
+        /// </summary>
+        /// <param name="item">Товар для проверки</param>
+        /// <returns>True, если товар относится к категории «Наушники»</returns>
+        public static bool IsFirstCategory(Item item)
+        {
+            return item != null && item.Category == Category.Наушники;
+        }
+
+        /// <summary>
+        /// Возвращает товары стоимостью выше 5000 без использования LINQ.
+        /// </summary>
+        /// <param name="items">Исходный список товаров</param>
+        /// <returns>Новый список отфильтрованных товаров</returns>
+        public static List<Item> FilterByCostAbove5000(List<Item> items)
+        {
+            return Filter(items, IsCostAbove5000);
+        }
+
+        /// <summary>
+        /// Возвращает товары первой категории без использования LINQ.
+        /// </summary>
+        /// <param name="items">Исходный список товаров</param>
+        /// <returns>Новый список отфильтрованных товаров</returns>
+        public static List<Item> FilterByFirstCategory(List<Item> items)
+        {
+            return Filter(items, IsFirstCategory);
         }
 
         /// <summary>

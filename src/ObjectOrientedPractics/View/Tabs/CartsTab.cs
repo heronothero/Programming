@@ -18,6 +18,9 @@ namespace ObjectOrientedPractics.View.Tabs
     /// </summary>
     public partial class CartsTab : UserControl
     {
+        public event EventHandler DataChanged;
+        public OrdersTab OrdersTab { get => _ordersTab; set => _ordersTab = value; }
+        private void OnDataChanged() => DataChanged?.Invoke(this, EventArgs.Empty);
         private List<Item> _items = new List<Item>();
         private List<Customer> _customers = new List<Customer>();
         private Customer _currentCustomer;
@@ -164,6 +167,7 @@ namespace ObjectOrientedPractics.View.Tabs
             _currentCustomer.Cart.Items.Add(item);
 
             UpdateCart();
+            OnDataChanged();
         }
 
         /// <summary>
@@ -215,9 +219,11 @@ namespace ObjectOrientedPractics.View.Tabs
 
             _currentCustomer.Cart.Items.Clear();
             UpdateCart();
+            OnDataChanged();
             UpdateDiscounts();
 
             _ordersTab?.RefreshData();
+            OnDataChanged();
         }
 
         /// <summary>
@@ -235,6 +241,7 @@ namespace ObjectOrientedPractics.View.Tabs
             
             _currentCustomer.Cart.Items.RemoveAt(index); 
             UpdateCart();
+            OnDataChanged();
         }
 
         /// <summary>
@@ -247,6 +254,7 @@ namespace ObjectOrientedPractics.View.Tabs
             
             _currentCustomer.Cart.Items.Clear(); 
             UpdateCart();
+            OnDataChanged();
         }
 
         /// <summary>

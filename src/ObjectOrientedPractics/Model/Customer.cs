@@ -18,7 +18,7 @@ namespace ObjectOrientedPractics.Model
         /// <summary>
         /// уникальный идентификатор пользователя
         /// </summary>
-        private readonly int _id;
+        private int _id;
 
         /// <summary>
         /// ФИО покупателя
@@ -48,7 +48,7 @@ namespace ObjectOrientedPractics.Model
         /// <summary>
         /// Свойство идентификатора
         /// </summary>
-        public int Id => _id;
+        public int Id { get => _id; private set => _id = value; }
 
         /// <summary>
         /// Свойство ФИО, при котором оно не может быть пустым и превышать 200 символов
@@ -58,8 +58,18 @@ namespace ObjectOrientedPractics.Model
             get => _fullName;
             set
             {
-                ValueValidator.AssertStringOnLength(value, 200, nameof(FullName));
-                _fullName = value;
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new ArgumentException("ФИО не может быть пустым.");
+
+                string normalizedValue = value.Trim();
+
+                if (normalizedValue.Length > 200)
+                    throw new ArgumentException("ФИО не должно превышать 200 символов.");
+
+                if (normalizedValue.Any(char.IsDigit))
+                    throw new ArgumentException("ФИО не должно содержать цифры.");
+
+                _fullName = normalizedValue;
             }
         }
 

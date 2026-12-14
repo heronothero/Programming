@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using ObjectOrientedPractics.Model.Enums;
+using Newtonsoft.Json;
 
 namespace ObjectOrientedPractics.Model
 {
@@ -56,7 +57,7 @@ namespace ObjectOrientedPractics.Model
         /// <summary>
         /// Свойство идентификатора товара
         /// </summary>
-        public int Id => _id;
+        public int Id { get => _id; }
 
         /// <summary>
         /// Свойство названия товара, при котором оно не может быть пустым и превышать 200 символов
@@ -66,6 +67,8 @@ namespace ObjectOrientedPractics.Model
             get => _name;
             set
             {
+                ValueValidator.AssertStringOnLength(value, 200, nameof(Name));
+
                 if (_name == value) return;
 
                 _name = value;
@@ -81,6 +84,8 @@ namespace ObjectOrientedPractics.Model
             get => _info;
             set
             {
+                ValueValidator.AssertStringOnLength(value, 1000, nameof(Info));
+
                 if (_info == value) return;
 
                 _info = value;
@@ -89,13 +94,15 @@ namespace ObjectOrientedPractics.Model
         }
 
         /// <summary>
-        /// Свойство цены товара, которое не может быть равным 0 или больше 100000
+        /// Свойство цены товара в диапазоне от 0 до 100000
         /// </summary>
         public decimal Cost
         {
             get => _cost;
             set
             {
+                ValueValidator.AssertNumberInRange(value, 0m, 100000m, nameof(Cost));
+
                 if (_cost == value) return;
 
                 _cost = value;
@@ -120,8 +127,22 @@ namespace ObjectOrientedPractics.Model
         /// <param name="info">Описание товара</param>
         /// <param name="cost">Цена товара</param>
         public Item(string name, string info, decimal cost, Category category)
+            : this(IdGenerator.GetNextIdItem(), name, info, cost, category)
         {
-            _id = IdGenerator.GetNextIdItem();
+        }
+
+        /// <summary>
+        /// Конструктор для восстановления товара из сохранённых данных.
+        /// </summary>
+        /// <param name="id">Сохранённый идентификатор товара</param>
+        /// <param name="name">Название товара</param>
+        /// <param name="info">Описание товара</param>
+        /// <param name="cost">Стоимость товара</param>
+        /// <param name="category">Категория товара</param>
+        [JsonConstructor]
+        public Item(int id, string name, string info, decimal cost, Category category)
+        {
+            _id = id;
             Name = name;
             Info = info;
             Cost = cost;

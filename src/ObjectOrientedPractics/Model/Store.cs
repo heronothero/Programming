@@ -21,6 +21,8 @@ namespace ObjectOrientedPractics.Model
         /// </summary>
         private List<Customer> _customers;
 
+        private List<Customer> _archivedCustomers;
+
         /// <summary>
         /// Свойство товаров
         /// </summary>
@@ -28,6 +30,12 @@ namespace ObjectOrientedPractics.Model
         {
             get => _items;
             set => _items = value ?? new List<Item>();
+        }
+
+        public List<Customer> ArchivedCustomers
+        {
+            get => _archivedCustomers;
+            set => _archivedCustomers = value ?? new List<Customer>();
         }
 
         /// <summary>

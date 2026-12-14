@@ -48,8 +48,8 @@
             this.GenerateButton = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
-            this.ItemsListBox = new System.Windows.Forms.ListBox();
             this.OrderByLabel = new System.Windows.Forms.Label();
+            this.ItemsListBox = new System.Windows.Forms.ListBox();
             this.FindLabel = new System.Windows.Forms.Label();
             this.FindTextBox = new System.Windows.Forms.TextBox();
             this.OrderByComboBox = new System.Windows.Forms.ComboBox();
@@ -73,6 +73,7 @@
             this.ItemsTableLayoutPanel.Controls.Add(this.ItemsPanel, 3, 0);
             this.ItemsTableLayoutPanel.Controls.Add(this.GenerateButton, 2, 2);
             this.ItemsTableLayoutPanel.Controls.Add(this.panel1, 0, 1);
+            this.ItemsTableLayoutPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.ItemsTableLayoutPanel.Location = new System.Drawing.Point(0, 0);
             this.ItemsTableLayoutPanel.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.ItemsTableLayoutPanel.Name = "ItemsTableLayoutPanel";
@@ -99,6 +100,7 @@
             // 
             this.RemoveButton.Dock = System.Windows.Forms.DockStyle.Fill;
             this.RemoveButton.Location = new System.Drawing.Point(164, 557);
+            this.RemoveButton.Dock = System.Windows.Forms.DockStyle.Fill;
             this.RemoveButton.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.RemoveButton.Name = "RemoveButton";
             this.RemoveButton.Size = new System.Drawing.Size(155, 61);
@@ -111,6 +113,7 @@
             // 
             this.AddButton.Dock = System.Windows.Forms.DockStyle.Fill;
             this.AddButton.Location = new System.Drawing.Point(3, 557);
+            this.AddButton.Dock = System.Windows.Forms.DockStyle.Fill;
             this.AddButton.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.AddButton.Name = "AddButton";
             this.AddButton.Size = new System.Drawing.Size(155, 61);
@@ -122,6 +125,8 @@
             // ItemsPanel
             // 
             this.ItemsPanel.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.ItemsPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.ItemsPanel.Padding = new System.Windows.Forms.Padding(7, 30, 7, 7);
             this.ItemsPanel.Controls.Add(this.tableLayoutPanel1);
             this.ItemsPanel.Controls.Add(this.SelectedItemLabel);
             this.ItemsPanel.Location = new System.Drawing.Point(486, 2);
@@ -134,6 +139,7 @@
             // tableLayoutPanel1
             // 
             this.tableLayoutPanel1.ColumnCount = 2;
+            this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 21.62791F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 78.37209F));
             this.tableLayoutPanel1.Controls.Add(this.CostTextBox, 1, 1);
@@ -269,7 +275,7 @@
             // 
             // SelectedItemLabel
             // 
-            this.SelectedItemLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.SelectedItemLabel.Anchor = System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Top;
             this.SelectedItemLabel.AutoSize = true;
             this.SelectedItemLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.SelectedItemLabel.Location = new System.Drawing.Point(3, 2);
@@ -282,6 +288,7 @@
             // 
             this.GenerateButton.Dock = System.Windows.Forms.DockStyle.Fill;
             this.GenerateButton.Location = new System.Drawing.Point(325, 557);
+            this.GenerateButton.Dock = System.Windows.Forms.DockStyle.Fill;
             this.GenerateButton.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.GenerateButton.Name = "GenerateButton";
             this.GenerateButton.Size = new System.Drawing.Size(155, 61);
@@ -320,6 +327,17 @@
             this.tableLayoutPanel2.Size = new System.Drawing.Size(477, 516);
             this.tableLayoutPanel2.TabIndex = 0;
             // 
+            // OrderByLabel
+            // 
+            this.OrderByLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.OrderByLabel.AutoSize = true;
+            this.OrderByLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold);
+            this.OrderByLabel.Location = new System.Drawing.Point(3, 490);
+            this.OrderByLabel.Name = "OrderByLabel";
+            this.OrderByLabel.Size = new System.Drawing.Size(78, 17);
+            this.OrderByLabel.TabIndex = 4;
+            this.OrderByLabel.Text = "Order By:";
+            // 
             // ItemsListBox
             // 
             this.tableLayoutPanel2.SetColumnSpan(this.ItemsListBox, 2);
@@ -332,17 +350,6 @@
             this.ItemsListBox.Size = new System.Drawing.Size(471, 452);
             this.ItemsListBox.TabIndex = 1;
             this.ItemsListBox.SelectedIndexChanged += new System.EventHandler(this.ItemsListBox_SelectedIndexChanged);
-            // 
-            // OrderByLabel
-            // 
-            this.OrderByLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.OrderByLabel.AutoSize = true;
-            this.OrderByLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold);
-            this.OrderByLabel.Location = new System.Drawing.Point(3, 490);
-            this.OrderByLabel.Name = "OrderByLabel";
-            this.OrderByLabel.Size = new System.Drawing.Size(78, 17);
-            this.OrderByLabel.TabIndex = 4;
-            this.OrderByLabel.Text = "Order By:";
             // 
             // FindLabel
             // 

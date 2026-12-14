@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Newtonsoft.Json;
 
 namespace ObjectOrientedPractics.Model.Discounts
 {
@@ -20,6 +21,7 @@ namespace ObjectOrientedPractics.Model.Discounts
         /// <summary>
         /// Получает текущее количество баллов (не может быть отрицательным)
         /// </summary>
+        [JsonProperty]
         public int Points
         {
             get => _points;

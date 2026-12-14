@@ -15,8 +15,8 @@ namespace ObjectOrientedPractics.Model.Orders
     /// </summary>
     public class Order : ICloneable, IEquatable<Order>
     {
-        private readonly int _id;
-        private readonly DateTime _createdAt;
+        private int _id;
+        private DateTime _createdAt;
         private List<Item> _items;
         private Address _deliveryAddress;
         private OrderStatus _orderStatus;
@@ -24,12 +24,12 @@ namespace ObjectOrientedPractics.Model.Orders
         /// <summary>
         /// Уникальный идентификатор заказа
         /// </summary>
-        public int Id => _id;
+        public int Id { get => _id; private set => _id = value; }
 
         /// <summary>
         /// Дата и время создания заказа
         /// </summary>
-        public DateTime CreatedAt => _createdAt;
+        public DateTime CreatedAt { get => _createdAt; private set => _createdAt = value; }
 
         /// <summary>
         /// Список товаров в заказе
@@ -89,7 +89,12 @@ namespace ObjectOrientedPractics.Model.Orders
         /// </summary>
         public decimal Total
         {
-            get => Amount - DiscountAmount;
+            get
+            {
+                // Итоговая стоимость не может быть отрицательной.
+                decimal discount = Math.Max(0m, DiscountAmount);
+                return Math.Max(0m, Amount - discount);
+            }
         }
 
         /// <summary>
@@ -170,6 +175,11 @@ namespace ObjectOrientedPractics.Model.Orders
         public override bool Equals(object obj)
         {
             return Equals(obj as Order);
+        }
+
+        public override string ToString()
+        {
+            return $"Заказ №{Id + 1}";
         }
     }
 }

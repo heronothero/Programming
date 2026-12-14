@@ -31,21 +31,21 @@
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.ItemsLabel = new System.Windows.Forms.Label();
             this.CustomerLabel = new System.Windows.Forms.Label();
+            this.DiscountAmountLabel = new System.Windows.Forms.Label();
             this.AmountLabel = new System.Windows.Forms.Label();
             this.SumLabel = new System.Windows.Forms.Label();
             this.AllItemsListBox = new System.Windows.Forms.ListBox();
             this.CustomersComboBox = new System.Windows.Forms.ComboBox();
             this.CartLabel = new System.Windows.Forms.Label();
             this.CartListBox = new System.Windows.Forms.ListBox();
-            this.AddToCartButton = new System.Windows.Forms.Button();
             this.ClearCartButton = new System.Windows.Forms.Button();
             this.RemoveItemButton = new System.Windows.Forms.Button();
             this.CreateOrderButton = new System.Windows.Forms.Button();
+            this.AddToCartButton = new System.Windows.Forms.Button();
             this.DiscountsCheckedListBox = new System.Windows.Forms.CheckedListBox();
             this.DiscountsLabel = new System.Windows.Forms.Label();
-            this.DiscountAmountLabel = new System.Windows.Forms.Label();
-            this.DiscountSumLabel = new System.Windows.Forms.Label();
             this.TotalSumLabel = new System.Windows.Forms.Label();
+            this.DiscountSumLabel = new System.Windows.Forms.Label();
             this.TotalLabel = new System.Windows.Forms.Label();
             this.tableLayoutPanel1.SuspendLayout();
             this.SuspendLayout();
@@ -55,8 +55,8 @@
             this.tableLayoutPanel1.ColumnCount = 6;
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 15.31756F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20.29888F));
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 15.31756F));
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 17.80822F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 22.48134F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 10.54105F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 15.44209F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 15.81569F));
             this.tableLayoutPanel1.Controls.Add(this.ItemsLabel, 0, 0);
@@ -79,7 +79,7 @@
             this.tableLayoutPanel1.Controls.Add(this.TotalLabel, 4, 9);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
-            this.tableLayoutPanel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.tableLayoutPanel1.Margin = new System.Windows.Forms.Padding(4);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 10;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 2.096774F));
@@ -119,6 +119,17 @@
             this.CustomerLabel.TabIndex = 1;
             this.CustomerLabel.Text = "Customer:";
             // 
+            // DiscountAmountLabel
+            // 
+            this.DiscountAmountLabel.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            this.DiscountAmountLabel.AutoSize = true;
+            this.DiscountAmountLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold);
+            this.DiscountAmountLabel.Location = new System.Drawing.Point(934, 357);
+            this.DiscountAmountLabel.Name = "DiscountAmountLabel";
+            this.DiscountAmountLabel.Size = new System.Drawing.Size(135, 17);
+            this.DiscountAmountLabel.TabIndex = 0;
+            this.DiscountAmountLabel.Text = "Discount Amount:";
+            // 
             // AmountLabel
             // 
             this.AmountLabel.Anchor = System.Windows.Forms.AnchorStyles.Right;
@@ -151,7 +162,7 @@
             this.AllItemsListBox.FormattingEnabled = true;
             this.AllItemsListBox.ItemHeight = 16;
             this.AllItemsListBox.Location = new System.Drawing.Point(4, 17);
-            this.AllItemsListBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.AllItemsListBox.Margin = new System.Windows.Forms.Padding(4);
             this.AllItemsListBox.Name = "AllItemsListBox";
             this.tableLayoutPanel1.SetRowSpan(this.AllItemsListBox, 8);
             this.AllItemsListBox.Size = new System.Drawing.Size(373, 525);
@@ -163,10 +174,10 @@
             this.tableLayoutPanel1.SetColumnSpan(this.CustomersComboBox, 3);
             this.CustomersComboBox.Dock = System.Windows.Forms.DockStyle.Fill;
             this.CustomersComboBox.FormattingEnabled = true;
-            this.CustomersComboBox.Location = new System.Drawing.Point(549, 17);
-            this.CustomersComboBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.CustomersComboBox.Location = new System.Drawing.Point(626, 17);
+            this.CustomersComboBox.Margin = new System.Windows.Forms.Padding(4);
             this.CustomersComboBox.Name = "CustomersComboBox";
-            this.CustomersComboBox.Size = new System.Drawing.Size(519, 24);
+            this.CustomersComboBox.Size = new System.Drawing.Size(442, 24);
             this.CustomersComboBox.TabIndex = 5;
             this.CustomersComboBox.SelectedIndexChanged += new System.EventHandler(this.CustomersComboBox_SelectedIndexChanged);
             // 
@@ -189,30 +200,17 @@
             this.CartListBox.FormattingEnabled = true;
             this.CartListBox.ItemHeight = 16;
             this.CartListBox.Location = new System.Drawing.Point(385, 63);
-            this.CartListBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.CartListBox.Margin = new System.Windows.Forms.Padding(4);
             this.CartListBox.Name = "CartListBox";
             this.CartListBox.Size = new System.Drawing.Size(683, 147);
             this.CartListBox.TabIndex = 7;
             this.CartListBox.SelectedIndexChanged += new System.EventHandler(this.CartListBox_SelectedIndexChanged);
             // 
-            // AddToCartButton
-            // 
-            this.AddToCartButton.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.AddToCartButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.AddToCartButton.Location = new System.Drawing.Point(4, 550);
-            this.AddToCartButton.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.AddToCartButton.Name = "AddToCartButton";
-            this.AddToCartButton.Size = new System.Drawing.Size(156, 66);
-            this.AddToCartButton.TabIndex = 8;
-            this.AddToCartButton.Text = "Add To Cart";
-            this.AddToCartButton.UseVisualStyleBackColor = true;
-            this.AddToCartButton.Click += new System.EventHandler(this.AddToCartButton_Click);
-            // 
             // ClearCartButton
             // 
             this.ClearCartButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.ClearCartButton.Location = new System.Drawing.Point(904, 278);
-            this.ClearCartButton.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.ClearCartButton.Margin = new System.Windows.Forms.Padding(4);
             this.ClearCartButton.Name = "ClearCartButton";
             this.ClearCartButton.Size = new System.Drawing.Size(156, 62);
             this.ClearCartButton.TabIndex = 9;
@@ -224,7 +222,7 @@
             // 
             this.RemoveItemButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.RemoveItemButton.Location = new System.Drawing.Point(739, 278);
-            this.RemoveItemButton.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.RemoveItemButton.Margin = new System.Windows.Forms.Padding(4);
             this.RemoveItemButton.Name = "RemoveItemButton";
             this.RemoveItemButton.Size = new System.Drawing.Size(156, 62);
             this.RemoveItemButton.TabIndex = 10;
@@ -236,7 +234,7 @@
             // 
             this.CreateOrderButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.CreateOrderButton.Location = new System.Drawing.Point(385, 278);
-            this.CreateOrderButton.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.CreateOrderButton.Margin = new System.Windows.Forms.Padding(4);
             this.CreateOrderButton.Name = "CreateOrderButton";
             this.CreateOrderButton.Size = new System.Drawing.Size(156, 62);
             this.CreateOrderButton.TabIndex = 11;
@@ -244,13 +242,26 @@
             this.CreateOrderButton.UseVisualStyleBackColor = true;
             this.CreateOrderButton.Click += new System.EventHandler(this.CreateOrderButton_Click);
             // 
+            // AddToCartButton
+            // 
+            this.AddToCartButton.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.AddToCartButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.AddToCartButton.Location = new System.Drawing.Point(4, 550);
+            this.AddToCartButton.Margin = new System.Windows.Forms.Padding(4);
+            this.AddToCartButton.Name = "AddToCartButton";
+            this.AddToCartButton.Size = new System.Drawing.Size(156, 66);
+            this.AddToCartButton.TabIndex = 8;
+            this.AddToCartButton.Text = "Add To Cart";
+            this.AddToCartButton.UseVisualStyleBackColor = true;
+            this.AddToCartButton.Click += new System.EventHandler(this.AddToCartButton_Click);
+            // 
             // DiscountsCheckedListBox
             // 
             this.DiscountsCheckedListBox.Dock = System.Windows.Forms.DockStyle.Fill;
             this.DiscountsCheckedListBox.FormattingEnabled = true;
             this.DiscountsCheckedListBox.Location = new System.Drawing.Point(384, 389);
             this.DiscountsCheckedListBox.Name = "DiscountsCheckedListBox";
-            this.DiscountsCheckedListBox.Size = new System.Drawing.Size(158, 154);
+            this.DiscountsCheckedListBox.Size = new System.Drawing.Size(235, 154);
             this.DiscountsCheckedListBox.TabIndex = 12;
             this.DiscountsCheckedListBox.SelectedIndexChanged += new System.EventHandler(this.DiscountsCheckedListBox_SelectedIndexChanged);
             // 
@@ -265,16 +276,16 @@
             this.DiscountsLabel.TabIndex = 13;
             this.DiscountsLabel.Text = "Discounts:";
             // 
-            // DiscountAmountLabel
+            // TotalSumLabel
             // 
-            this.DiscountAmountLabel.Anchor = System.Windows.Forms.AnchorStyles.Right;
-            this.DiscountAmountLabel.AutoSize = true;
-            this.DiscountAmountLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold);
-            this.DiscountAmountLabel.Location = new System.Drawing.Point(934, 357);
-            this.DiscountAmountLabel.Name = "DiscountAmountLabel";
-            this.DiscountAmountLabel.Size = new System.Drawing.Size(135, 17);
-            this.DiscountAmountLabel.TabIndex = 0;
-            this.DiscountAmountLabel.Text = "Discount Amount:";
+            this.TotalSumLabel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.TotalSumLabel.AutoSize = true;
+            this.TotalSumLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.TotalSumLabel.Location = new System.Drawing.Point(979, 546);
+            this.TotalSumLabel.Name = "TotalSumLabel";
+            this.TotalSumLabel.Size = new System.Drawing.Size(90, 25);
+            this.TotalSumLabel.TabIndex = 15;
+            this.TotalSumLabel.Text = "4500.90";
             // 
             // DiscountSumLabel
             // 
@@ -286,17 +297,6 @@
             this.DiscountSumLabel.Size = new System.Drawing.Size(48, 25);
             this.DiscountSumLabel.TabIndex = 1;
             this.DiscountSumLabel.Text = "499";
-            // 
-            // TotalSumLabel
-            // 
-            this.TotalSumLabel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.TotalSumLabel.AutoSize = true;
-            this.TotalSumLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.TotalSumLabel.Location = new System.Drawing.Point(979, 546);
-            this.TotalSumLabel.Name = "TotalSumLabel";
-            this.TotalSumLabel.Size = new System.Drawing.Size(90, 25);
-            this.TotalSumLabel.TabIndex = 15;
-            this.TotalSumLabel.Text = "4500.90";
             // 
             // TotalLabel
             // 
@@ -314,7 +314,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.tableLayoutPanel1);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "CartsTab";
             this.Size = new System.Drawing.Size(1072, 620);
             this.tableLayoutPanel1.ResumeLayout(false);

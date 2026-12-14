@@ -136,9 +136,7 @@
             // 
             // itemsTab
             // 
-            this.itemsTab.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.itemsTab.Dock = System.Windows.Forms.DockStyle.Fill;
             this.itemsTab.Location = new System.Drawing.Point(4, 4);
             this.itemsTab.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.itemsTab.Name = "itemsTab";

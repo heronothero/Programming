@@ -18,6 +18,8 @@ namespace ObjectOrientedPractics.View.Tabs
     /// </summary>
     public partial class OrdersTab : UserControl
     {
+        public event EventHandler OrderChanged;
+        private void OnOrderChanged() => OrderChanged?.Invoke(this, EventArgs.Empty);
         private List<Customer> _customers = new List<Customer>();
         private List<Order> _orders = new List<Order>();
         private Order _currentOrder;
@@ -36,6 +38,13 @@ namespace ObjectOrientedPractics.View.Tabs
             OrdersDataGridView.AllowUserToResizeRows = false;
             OrdersDataGridView.AllowUserToOrderColumns = false;
             OrdersDataGridView.ReadOnly = true;
+            // Таблица заполняется вручную, поэтому сортировка по заголовкам
+            // должна быть отключена: иначе индекс строки перестанет совпадать
+            // с индексом заказа в списке _orders.
+            foreach (DataGridViewColumn column in OrdersDataGridView.Columns)
+            {
+                column.SortMode = DataGridViewColumnSortMode.NotSortable;
+            }
             OrdersDataGridView.SelectionChanged += OrdersDataGridView_SelectionChanged;
 
             StatusComboBox.DataSource = Enum.GetValues(typeof(OrderStatus));
@@ -183,6 +192,7 @@ namespace ObjectOrientedPractics.View.Tabs
             if (StatusComboBox.SelectedItem is OrderStatus status)
             {
                 _currentOrder.OrderStatus = status;
+                OnOrderChanged();
                 UpdateOrders();
             }
         }
@@ -220,6 +230,7 @@ namespace ObjectOrientedPractics.View.Tabs
             if (_selectedPriorityOrder != null && DeliveryTimeComboBox.SelectedItem is DeliveryTimeRange time)
             {
                 _selectedPriorityOrder.DeliveryTimeRange = time;
+                OnOrderChanged();
             }
         }
     }

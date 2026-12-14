@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Newtonsoft.Json;
 
 namespace ObjectOrientedPractics.Model.Discounts
 {
@@ -22,6 +23,7 @@ namespace ObjectOrientedPractics.Model.Discounts
         /// бщая сумма покупок по данной категории
         /// Используется для увеличения процента скидки
         /// </summary>
+        [JsonProperty]
         private double _totalSpent = 0;
 
         /// <summary>
@@ -52,6 +54,7 @@ namespace ObjectOrientedPractics.Model.Discounts
         /// Инициализирует новый экземпляр скидки для указанной категории
         /// </summary>
         /// <param name="category">Категория товаров</param>
+        [JsonConstructor]
         public PercentDiscount(Category category)
         {
             Category = category;

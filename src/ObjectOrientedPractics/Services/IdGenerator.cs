@@ -44,5 +44,13 @@ namespace ObjectOrientedPractics.Services
         {
             return _orderId++;
         }
+
+        /// <summary>Восстанавливает счётчики после загрузки сохранённых данных.</summary>
+        public static void RestoreCounters(int maxItemId, int maxCustomerId, int maxOrderId)
+        {
+            _itemId = Math.Max(_itemId, maxItemId + 1);
+            _customerId = Math.Max(_customerId, maxCustomerId + 1);
+            _orderId = Math.Max(_orderId, maxOrderId + 1);
+        }
     }
 }

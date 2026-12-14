@@ -43,6 +43,11 @@ namespace ObjectOrientedPractics.Model
         private string _apartment;
 
         /// <summary>
+        /// Событие изменения любого поля адреса.
+        /// </summary>
+        public event EventHandler AddressChanged;
+
+        /// <summary>
         /// Почтовый индекс
         /// </summary>
         public int Index
@@ -52,7 +57,9 @@ namespace ObjectOrientedPractics.Model
             {
                 if (value < 100000 || value > 999999)
                     throw new ArgumentException("Индекс должен быть шестизначным");
+                if (_index == value) return;
                 _index = value;
+                OnAddressChanged();
             }
         }
 
@@ -65,7 +72,9 @@ namespace ObjectOrientedPractics.Model
             set
             {
                 ValueValidator.AssertStringOnLength(value, 50, nameof(Country));
+                if (_country == value) return;
                 _country = value;
+                OnAddressChanged();
             }
         }
 
@@ -78,7 +87,9 @@ namespace ObjectOrientedPractics.Model
             set
             {
                 ValueValidator.AssertStringOnLength(value, 50, nameof(City));
+                if (_city == value) return;
                 _city = value;
+                OnAddressChanged();
             }
         }
 
@@ -91,7 +102,9 @@ namespace ObjectOrientedPractics.Model
             set
             {
                 ValueValidator.AssertStringOnLength(value, 100, nameof(Street));
+                if (_street == value) return;
                 _street = value;
+                OnAddressChanged();
             }
         }
 
@@ -104,7 +117,9 @@ namespace ObjectOrientedPractics.Model
             set
             {
                 ValueValidator.AssertStringOnLength(value, 10, nameof(Building));
+                if (_building == value) return;
                 _building = value;
+                OnAddressChanged();
             }
         }
 
@@ -117,7 +132,9 @@ namespace ObjectOrientedPractics.Model
             set
             {
                 ValueValidator.AssertStringOnLength(value, 10, nameof(Apartment));
+                if (_apartment == value) return;
                 _apartment = value;
+                OnAddressChanged();
             }
         }
 
@@ -143,7 +160,7 @@ namespace ObjectOrientedPractics.Model
         /// <param name="street">Улица</param>
         /// <param name="building">Здание</param>
         /// <param name="apartment">Квартира</param>
-        public Address (int index, string country, string city, string street, string building, string apartment)
+        public Address(int index, string country, string city, string street, string building, string apartment)
         {
             Index = index;
             Country = country;
@@ -151,6 +168,14 @@ namespace ObjectOrientedPractics.Model
             Street = street;
             Building = building;
             Apartment = apartment;
+        }
+
+        /// <summary>
+        /// Уведомляет подписчиков об изменении адреса.
+        /// </summary>
+        private void OnAddressChanged()
+        {
+            AddressChanged?.Invoke(this, EventArgs.Empty);
         }
 
         /// <summary>

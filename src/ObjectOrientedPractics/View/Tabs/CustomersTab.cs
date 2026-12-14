@@ -21,6 +21,10 @@ namespace ObjectOrientedPractics.View.Tabs
     /// </summary>
     public partial class CustomersTab : UserControl
     {
+        public event EventHandler CustomersChanged;
+
+        private void OnCustomersChanged() => CustomersChanged?.Invoke(this, EventArgs.Empty);
+
         /// <summary>
         /// Список всех покупателей
         /// </summary>
@@ -30,6 +34,8 @@ namespace ObjectOrientedPractics.View.Tabs
         /// Выбранный покупатель
         /// </summary>
         private Customer selectedCustomer;
+
+        private bool _isUpdatingFullName;
 
         /// <summary>
         /// Инициализация компонентов и событий в CustomersTab
@@ -42,6 +48,7 @@ namespace ObjectOrientedPractics.View.Tabs
             CustomersListBox.SelectedIndexChanged += CustomersListBox_SelectedIndexChanged;
 
             FullNameTextBox.TextChanged += FullNameTextBox_TextChanged;
+            FullNameTextBox.Leave += FullNameTextBox_Leave;
             AddressControl.AddressChanged += AddressControl_AddressChanged;
         }
 
@@ -91,20 +98,52 @@ namespace ObjectOrientedPractics.View.Tabs
         /// </summary>
         private void FullNameTextBox_TextChanged(object sender, EventArgs e)
         {
+            if (_isUpdatingFullName) return;
+
             int index = CustomersListBox.SelectedIndex;
             if (index < 0) return;
 
+            string value = FullNameTextBox.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(value) ||
+                value.Length > 200 ||
+                value.Any(char.IsDigit))
+            {
+                FullNameTextBox.BackColor = Color.LightPink;
+                return;
+            }
+
             try
             {
-                _customers[index].FullName = FullNameTextBox.Text;
+                _customers[index].FullName = value;
                 CustomersListBox.Items[index] = _customers[index];
+
                 FullNameTextBox.BackColor = Color.White;
+                OnCustomersChanged();
             }
-            catch
+            catch (ArgumentException)
             {
                 FullNameTextBox.BackColor = Color.LightPink;
             }
         }
+
+        /// <summary>
+        /// Возвращает последнее корректное ФИО, если пользователь оставил поле пустым.
+        /// </summary>
+        private void FullNameTextBox_Leave(object sender, EventArgs e)
+        {
+            if (selectedCustomer == null) return;
+
+            if (string.IsNullOrWhiteSpace(FullNameTextBox.Text) ||
+                FullNameTextBox.Text.Trim().Length > 200)
+            {
+                _isUpdatingFullName = true;
+                FullNameTextBox.Text = selectedCustomer.FullName;
+                _isUpdatingFullName = false;
+                FullNameTextBox.BackColor = Color.White;
+            }
+        }
+
 
         /// <summary>
         /// Обработка выбора покупателя из списка
@@ -117,7 +156,10 @@ namespace ObjectOrientedPractics.View.Tabs
             selectedCustomer = _customers[index];
 
             IdCustomerTextBox.Text = selectedCustomer.Id.ToString();
+            _isUpdatingFullName = true;
             FullNameTextBox.Text = selectedCustomer.FullName;
+            _isUpdatingFullName = false;
+            FullNameTextBox.BackColor = Color.White;
             AddressControl.Address = selectedCustomer.Address;
             IsPriorityCheckBox.Checked = selectedCustomer.IsPriority;
             UpdateDiscountsListBox();
@@ -136,6 +178,7 @@ namespace ObjectOrientedPractics.View.Tabs
             CustomersListBox.Items.Add(customer);
 
             CustomersListBox.SelectedIndex = _customers.Count - 1;
+            OnCustomersChanged();
         }
 
         /// <summary>
@@ -150,6 +193,8 @@ namespace ObjectOrientedPractics.View.Tabs
             CustomersListBox.Items.RemoveAt(index);
 
             ClearFields();
+            selectedCustomer = null;
+            OnCustomersChanged();
         }
 
         /// <summary>
@@ -163,6 +208,7 @@ namespace ObjectOrientedPractics.View.Tabs
             CustomersListBox.Items.Add(customer);
 
             CustomersListBox.SelectedIndex = _customers.Count - 1;
+            OnCustomersChanged();
         }
 
         /// <summary>
@@ -174,6 +220,7 @@ namespace ObjectOrientedPractics.View.Tabs
             if (index < 0) return;
 
             _customers[index].Address = AddressControl.Address;
+            OnCustomersChanged();
         }
 
         private void AddressControl_Load(object sender, EventArgs e)
@@ -185,6 +232,7 @@ namespace ObjectOrientedPractics.View.Tabs
         {
             if (selectedCustomer != null)
                 selectedCustomer.IsPriority = IsPriorityCheckBox.Checked;
+            OnCustomersChanged();
         }
 
         private void DiscountsListBox_SelectedIndexChanged(object sender, EventArgs e)
@@ -203,10 +251,25 @@ namespace ObjectOrientedPractics.View.Tabs
             {
                 if (form.ShowDialog() == DialogResult.OK)
                 {
+                    bool alreadyExists = selectedCustomer.Discounts
+                        .OfType<PercentDiscount>()
+                        .Any(existingDiscount => existingDiscount.Category == form.SelectedCategory);
+
+                    if (alreadyExists)
+                    {
+                        MessageBox.Show(
+                            "Для этой категории у покупателя уже есть процентная скидка.",
+                            "Скидка уже существует",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information);
+                        return;
+                    }
+
                     var discount = new PercentDiscount(form.SelectedCategory);
                     selectedCustomer.Discounts.Add(discount);
 
                     UpdateDiscountsListBox();
+                    OnCustomersChanged();
                 }
             }
         }
@@ -225,6 +288,7 @@ namespace ObjectOrientedPractics.View.Tabs
             selectedCustomer.Discounts.RemoveAt(index);
 
             UpdateDiscountsListBox();
+            OnCustomersChanged();
         }
 
         /// <summary>

@@ -137,7 +137,7 @@
             this.CustomersPanel.Controls.Add(this.CustomersPanel2);
             this.CustomersPanel.Controls.Add(this.tableLayoutPanel1);
             this.CustomersPanel.Controls.Add(this.SelectedCustomerLabel);
-            this.CustomersPanel.Location = new System.Drawing.Point(351, 2);
+            this.CustomersPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.CustomersPanel.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.CustomersPanel.Name = "CustomersPanel";
             this.CustomersTableLayoutPanel.SetRowSpan(this.CustomersPanel, 3);
@@ -147,6 +147,8 @@
             // CustomersPanel2
             // 
             this.CustomersPanel2.Controls.Add(this.tableLayoutPanel2);
+            this.CustomersPanel2.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.CustomersPanel2.Location = new System.Drawing.Point(0, 313);
             this.CustomersPanel2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.CustomersPanel2.Name = "CustomersPanel2";
@@ -175,6 +177,7 @@
             this.tableLayoutPanel1.Controls.Add(this.FullNameLabel, 0, 1);
             this.tableLayoutPanel1.Controls.Add(this.AddressControl, 0, 2);
             this.tableLayoutPanel1.Controls.Add(this.FullNameTextBox, 1, 1);
+            this.tableLayoutPanel1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 33);
             this.tableLayoutPanel1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";

@@ -39,9 +39,10 @@
             // 
             this.TestOutputListBox.FormattingEnabled = true;
             this.TestOutputListBox.ItemHeight = 16;
+            this.TestOutputListBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left)));
             this.TestOutputListBox.Location = new System.Drawing.Point(27, 31);
             this.TestOutputListBox.Name = "TestOutputListBox";
-            this.TestOutputListBox.Size = new System.Drawing.Size(294, 372);
+            this.TestOutputListBox.Size = new System.Drawing.Size(310, 250);
             this.TestOutputListBox.TabIndex = 0;
             this.TestOutputListBox.SelectedIndexChanged += new System.EventHandler(this.TestOutputListBox_SelectedIndexChanged);
             // 

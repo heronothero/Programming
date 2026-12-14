@@ -82,7 +82,7 @@
             this.tableLayoutPanel1.Controls.Add(this.DeliveryTimeComboBox, 4, 1);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
-            this.tableLayoutPanel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.tableLayoutPanel1.Margin = new System.Windows.Forms.Padding(4);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 11;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 4.960318F));
@@ -125,7 +125,7 @@
             this.StatusColumn});
             this.OrdersDataGridView.Dock = System.Windows.Forms.DockStyle.Fill;
             this.OrdersDataGridView.Location = new System.Drawing.Point(4, 34);
-            this.OrdersDataGridView.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.OrdersDataGridView.Margin = new System.Windows.Forms.Padding(4);
             this.OrdersDataGridView.Name = "OrdersDataGridView";
             this.OrdersDataGridView.RowHeadersWidth = 51;
             this.tableLayoutPanel1.SetRowSpan(this.OrdersDataGridView, 10);
@@ -227,7 +227,7 @@
             // 
             this.IdTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.IdTextBox.Location = new System.Drawing.Point(594, 34);
-            this.IdTextBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.IdTextBox.Margin = new System.Windows.Forms.Padding(4);
             this.IdTextBox.Name = "IdTextBox";
             this.IdTextBox.Size = new System.Drawing.Size(176, 23);
             this.IdTextBox.TabIndex = 6;
@@ -238,7 +238,7 @@
             this.tableLayoutPanel1.SetColumnSpan(this.CreatedTextBox, 2);
             this.CreatedTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.CreatedTextBox.Location = new System.Drawing.Point(594, 68);
-            this.CreatedTextBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.CreatedTextBox.Margin = new System.Windows.Forms.Padding(4);
             this.CreatedTextBox.Name = "CreatedTextBox";
             this.CreatedTextBox.Size = new System.Drawing.Size(179, 23);
             this.CreatedTextBox.TabIndex = 7;
@@ -250,7 +250,7 @@
             this.StatusComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.StatusComboBox.FormattingEnabled = true;
             this.StatusComboBox.Location = new System.Drawing.Point(594, 102);
-            this.StatusComboBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.StatusComboBox.Margin = new System.Windows.Forms.Padding(4);
             this.StatusComboBox.Name = "StatusComboBox";
             this.StatusComboBox.Size = new System.Drawing.Size(179, 24);
             this.StatusComboBox.TabIndex = 8;
@@ -269,7 +269,7 @@
             this.tableLayoutPanel1.SetColumnSpan(this.addressControl1, 4);
             this.addressControl1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.addressControl1.Location = new System.Drawing.Point(495, 136);
-            this.addressControl1.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.addressControl1.Margin = new System.Windows.Forms.Padding(5);
             this.addressControl1.Name = "addressControl1";
             this.addressControl1.Size = new System.Drawing.Size(572, 181);
             this.addressControl1.TabIndex = 9;
@@ -296,7 +296,7 @@
             this.OrderItemsListBox.FormattingEnabled = true;
             this.OrderItemsListBox.ItemHeight = 16;
             this.OrderItemsListBox.Location = new System.Drawing.Point(494, 362);
-            this.OrderItemsListBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.OrderItemsListBox.Margin = new System.Windows.Forms.Padding(4);
             this.OrderItemsListBox.Name = "OrderItemsListBox";
             this.tableLayoutPanel1.SetRowSpan(this.OrderItemsListBox, 3);
             this.OrderItemsListBox.Size = new System.Drawing.Size(574, 126);
@@ -346,7 +346,7 @@
             this.DeliveryTimeComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.DeliveryTimeComboBox.FormattingEnabled = true;
             this.DeliveryTimeComboBox.Location = new System.Drawing.Point(922, 34);
-            this.DeliveryTimeComboBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.DeliveryTimeComboBox.Margin = new System.Windows.Forms.Padding(4);
             this.DeliveryTimeComboBox.Name = "DeliveryTimeComboBox";
             this.DeliveryTimeComboBox.Size = new System.Drawing.Size(146, 24);
             this.DeliveryTimeComboBox.TabIndex = 15;
@@ -357,7 +357,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.tableLayoutPanel1);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "OrdersTab";
             this.Size = new System.Drawing.Size(1072, 620);
             this.tableLayoutPanel1.ResumeLayout(false);
